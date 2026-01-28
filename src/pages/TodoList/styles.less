@@ -1,0 +1,181 @@
+.todoContainer {
+  padding: 24px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+
+  .statCard {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+  }
+
+  .statContent {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .statIcon {
+      font-size: 32px;
+    }
+
+    .statInfo {
+      .statLabel {
+        color: #8c8c8c;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+
+      .statValue {
+        font-size: 24px;
+        font-weight: bold;
+        color: #262626;
+      }
+    }
+  }
+
+  .controlCard {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+
+    .filterButtons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  }
+
+  .todoListCard {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+  }
+
+  .todoList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .todoItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background-color: #fafafa;
+    border-radius: 6px;
+    border-left: 4px solid #1890ff;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #f0f0f0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    &.completed {
+      border-left-color: #52c41a;
+      opacity: 0.7;
+
+      .todoTitle {
+        text-decoration: line-through;
+        color: #8c8c8c;
+      }
+
+      .todoDescription {
+        text-decoration: line-through;
+        color: #bfbfbf;
+      }
+    }
+
+    .todoCheckbox {
+      margin-top: 4px;
+      min-width: 20px;
+    }
+
+    .todoContent {
+      flex: 1;
+
+      .todoTitle {
+        font-size: 16px;
+        font-weight: 600;
+        color: #262626;
+        margin-bottom: 4px;
+        word-break: break-word;
+      }
+
+      .todoDescription {
+        font-size: 14px;
+        color: #595959;
+        margin-bottom: 8px;
+        line-height: 1.5;
+        word-break: break-word;
+      }
+
+      .todoMeta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+
+        .todoDate {
+          font-size: 12px;
+          color: #8c8c8c;
+        }
+      }
+    }
+
+    .todoActions {
+      display: flex;
+      gap: 4px;
+      min-width: 60px;
+      justify-content: flex-end;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .todoContainer {
+    padding: 12px;
+
+    .statCard {
+      .statContent {
+        .statIcon {
+          font-size: 24px;
+        }
+
+        .statInfo {
+          .statValue {
+            font-size: 20px;
+          }
+        }
+      }
+    }
+
+    .filterButtons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+
+      button {
+        width: 100%;
+      }
+    }
+
+    .todoItem {
+      flex-direction: column;
+
+      .todoCheckbox {
+        width: 100%;
+      }
+
+      .todoActions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  }
+}
